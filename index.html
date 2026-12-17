@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Yanxi Lin is a master's student at Fudan University interested in efficient, reliable hardware for intelligent systems.">
+  <meta name="description" content="Yanxi Lin is a master's student at Fudan University working on open-source AI hardware, FPGA NPUs (OpenNPU), and reliable neural network accelerators.">
   <meta name="theme-color" content="#faf9f6">
   <meta property="og:title" content="Yanxi Lin — Fudan University">
-  <meta property="og:description" content="Exploring efficient, reliable hardware for intelligent systems. Research, publications, and background.">
+  <meta property="og:description" content="Exploring efficient, reliable hardware for intelligent systems. OpenNPU v1.0, research publications, and background.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yanxi-lin.github.io/">
   <title>Yanxi Lin — Fudan University</title>
@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/favicon.svg?rev=paper" type="image/svg+xml">
   <link rel="preload" href="assets/newsreader.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?rev=refined-type">
+  <link rel="stylesheet" href="style.css?rev=opennpu2">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,6 +22,7 @@
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="Yanxi Lin, back to top">Yanxi Lin<span aria-hidden="true">.</span></a>
       <nav aria-label="Main navigation">
+        <a href="#projects" data-section="projects">Projects</a>
         <a href="#research" data-section="research">Research</a>
         <a href="#background" data-section="background">Background</a>
         <a class="github-link" href="https://github.com/yanxi-lin">GitHub <span aria-hidden="true">↗</span></a>
@@ -36,10 +37,44 @@
         <p class="hero-statement">Exploring the hardware<br class="desktop-break"> behind intelligence.</p>
         <div class="hero-description">
           <p>I’m interested in making intelligent systems more efficient and reliable, from the arithmetic inside a chip to the algorithms running on it.</p>
-          <a class="inline-link" href="#research">Explore my research <span aria-hidden="true">↓</span></a>
+          <a class="inline-link" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="hero-foot"><span>AI hardware</span><span>Approximate computing</span><span>Reliable systems</span></div>
+      <div class="hero-foot"><span>AI hardware</span><span>Open-source NPU</span><span>Approximate computing</span><span>Reliable systems</span></div>
+    </section>
+
+    <section class="projects-section container" id="projects" aria-labelledby="projects-heading">
+      <div class="section-heading"><h2 id="projects-heading">Open-source system</h2><span class="section-aside">Hardware &amp; compiler</span></div>
+      <article class="publication" aria-labelledby="opennpu-title">
+        <div class="publication-rail"><span class="venue">Open source</span><span class="publication-year">v1.0</span><span class="paper-kind">Apache-2.0 · GPL-2.0</span></div>
+        <div class="publication-content">
+          <h3 id="opennpu-title"><span class="paper-acronym">OPENNPU</span>A General-Purpose Open-Source FPGA NPU and Unified Compiler Stack</h3>
+          <p class="authors"><strong>Yanxi Lin</strong> · VIPLAB, Fudan University &amp; StarSilicon</p>
+          <p class="paper-description">One frozen ZCU102 bitstream runs 12 real-weight neural networks across eight model families—from CNNs, ViTs, and Whisper to W4-quantized Qwen3, Mamba-2, and Visage diffusion—without model-specific RTL or hardware resynthesis. Includes a unified PyTorch, ONNX, and llama.cpp compiler, symbolic binary verifier, C11 resident runtime, and no-board Verilator RTL simulation.</p>
+          <div class="project-metrics" aria-label="Key measured ZCU102 metrics"><span>12 whole networks</span><span>4.25–5.05 W board power</span><span>33.7 / 115.1 tok/s W4 proj.</span><span>59.48 dB silicon diffusion</span></div>
+          <div class="paper-actions">
+            <a class="button primary-button" href="https://yanxi-lin.github.io/OpenNPU/">Website &amp; leaderboard <span aria-hidden="true">↗</span></a>
+            <a class="button secondary-button" href="https://github.com/yanxi-lin/OpenNPU">GitHub repository <span aria-hidden="true">↗</span></a>
+            <a class="button secondary-button" href="https://huggingface.co/datasets/yanxi-lin/OpenNPU-v1.0-prebuilt">Prebuilt packs <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="paper-details">
+            <details id="opennpu-arch-details">
+              <summary>Architecture &amp; measured silicon results <span class="disclosure-icon" aria-hidden="true"></span></summary>
+              <div class="detail-content">
+                <p>OpenNPU lowers PyTorch, ONNX, and llama.cpp (GGML) models into one shared Graph IR with automatic multi-stage partitioning, concurrent DMA, matrix, and vector scheduling, and non-circular binary verification. Its dual-clock XCZU9EG core (139.986 MHz shell, 279.972 MHz matrix) combines a 0-cycle morphable 256-DSP PE array, a programmable 8-lane SIMD VPU, 16-bank ping-pong SRAM, and a 6-port 40-bit Seg-MMU.</p>
+                <p>Measured across 18 INA226 rails on physical ZCU102 hardware, whole-network board power remains between 4.25 W and 5.05 W while using 342 DSP48E2s (13.57% of the device). Measured W4-g32 decode kernels project 33.7 tok/s on Qwen3-0.6B and 115.1 tok/s on SmolVLM2 Text, and 77-stage Visage diffusion generates 256×256 portraits at 59.48 dB tensor PSNR (0.9996 SSIM). Without an FPGA board, custom PyTorch models compile directly to cycle-accurate Verilator SystemVerilog RTL verified against PyTorch FP32.</p>
+              </div>
+            </details>
+            <details id="opennpu-roadmap-details">
+              <summary>Licensing, Pareto leaderboard &amp; roadmap <span class="disclosure-icon" aria-hidden="true"></span></summary>
+              <div class="detail-content">
+                <p>The SystemVerilog RTL, unified compiler, C11 resident runtime, and benchmark suite are released under Apache-2.0, while the Linux 40-bit CMA kernel driver is licensed under GPL-2.0-only. An open ZCU102 Pareto leaderboard accepts reproducible pull-request submissions backed by hardware receipts.</p>
+                <p>Following v1.0 hardening in the personal repository, the project is planned to transition into the lab’s openasic organization for long-term maintenance alongside higher-clock bitstreams (170–180 MHz), compiler expansion, and future multi-core, larger-memory generations targeting 27B–35B models.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section class="research-section container" id="research" aria-labelledby="research-heading">
@@ -102,7 +137,7 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer container"><div><a class="footer-name" href="#top">Yanxi Lin.</a><p>Fudan University · Shanghai</p></div><div class="footer-links"><a href="https://github.com/yanxi-lin">GitHub <span aria-hidden="true">↗</span></a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div><p class="updated">Updated October 2026</p></footer>
+  <footer class="site-footer container"><div><a class="footer-name" href="#top">Yanxi Lin.</a><p>Fudan University · Shanghai</p></div><div class="footer-links"><a href="https://yanxi-lin.github.io/OpenNPU/">OpenNPU <span aria-hidden="true">↗</span></a><a href="https://github.com/yanxi-lin">GitHub <span aria-hidden="true">↗</span></a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div><p class="updated">Updated December 2026</p></footer>
   <script src="script.js?v=2"></script>
 </body>
 </html>

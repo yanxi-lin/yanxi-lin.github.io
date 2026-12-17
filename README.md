@@ -4,7 +4,7 @@ A small, accessible, English-language static website for GitHub Pages. No build 
 
 ## Content
 
-- `index.html`: biography, education, publication, and experience.
+- `index.html`: biography, OpenNPU v1.0 open-source system, publication, education, and experience.
 - `style.css`: responsive layout and typography.
 - `script.js`: navigation state and citation copying. Native HTML disclosures work without JavaScript.
 - `assets/`: locally hosted fonts and favicon.
